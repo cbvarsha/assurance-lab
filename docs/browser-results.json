@@ -1,0 +1,44 @@
+[
+  {
+    "requirement": "URS-001",
+    "result": "PASS",
+    "observed": "Author signed in and loaded the reporting URS.",
+    "screenshot": "01-urs.png",
+    "captured": "2026-12-08T19:10:57.871369+00:00"
+  },
+  {
+    "requirement": "URS-001",
+    "result": "PASS",
+    "observed": "Three requirements and six scripts displayed. Author has no approval action.",
+    "screenshot": "02-draft.png",
+    "captured": "2026-12-08T19:10:58.792564+00:00"
+  },
+  {
+    "requirement": "URS-001",
+    "result": "PASS",
+    "observed": "QA Reviewer opened the draft and entered a review note.",
+    "screenshot": "03-review.png",
+    "captured": "2026-12-08T19:10:59.252173+00:00"
+  },
+  {
+    "requirement": "URS-002",
+    "result": "PASS",
+    "observed": "Approved revision displays reviewer identity and approval date.",
+    "screenshot": "04-approval.png",
+    "captured": "2026-12-08T19:10:59.578030+00:00"
+  },
+  {
+    "requirement": "URS-002",
+    "result": "PASS",
+    "observed": "The trail contains the approval event and passes chain verification.",
+    "screenshot": "05-audit.png",
+    "captured": "2026-12-08T19:10:59.843808+00:00"
+  },
+  {
+    "requirement": "URS-003",
+    "result": "PASS",
+    "observed": "A date range ending before the workflow excludes all events.",
+    "screenshot": "06-filter.png",
+    "captured": "2026-12-08T19:10:59.977375+00:00"
+  }
+]

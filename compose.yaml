@@ -1,0 +1,18 @@
+services:
+  validation:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CSV_AUTHOR_PASSWORD: ${CSV_AUTHOR_PASSWORD:-demo-author-local}
+      CSV_REVIEWER_PASSWORD: ${CSV_REVIEWER_PASSWORD:-demo-reviewer-local}
+      CSV_ADMIN_PASSWORD: ${CSV_ADMIN_PASSWORD:-demo-admin-local}
+      CSV_LLM_URL: ${CSV_LLM_URL:-}
+      CSV_LLM_MODEL: ${CSV_LLM_MODEL:-}
+      CSV_LLM_KEY: ${CSV_LLM_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - validation-data:/app/data
+volumes:
+  validation-data:

@@ -1,0 +1,7 @@
+*
+!requirements-api.txt
+!api/
+!api/**
+!web/
+!web/**
+**/__pycache__/

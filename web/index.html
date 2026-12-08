@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Assurance Lab · Protocol Review</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><strong>Assurance Lab</strong><span id="identity">Protocol review</span><button id="logout" hidden>Sign out</button></header>
+<main><h1>Validation protocols</h1>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="authentication"><h2>Sign in</h2><form id="login">
+<label>Username<input name="username" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button></form></section>
+<div id="workbench" hidden>
+<section id="author" hidden><h2>Requirements</h2><form id="generate">
+<label>Sample URS<select id="sample"></select></label>
+<label>Requirements specification (JSON)<textarea id="urs" rows="12" spellcheck="false" required></textarea></label>
+<button>Create URS and generate draft</button></form>
+<form id="regenerate"><label>Saved URS<select id="saved-urs"></select></label><button>Generate from saved URS</button></form></section>
+<div class="grid"><section><h2>Drafts</h2><button id="refresh" type="button">Refresh list</button><ul id="drafts"></ul></section>
+<section id="review"><h2>Draft review</h2><div id="draft-detail">Select a draft to inspect its requirements, coverage and scripts.</div>
+<form id="approval" hidden><label>Review note<input id="note" maxlength="400" required></label><button>Approve reviewed revision</button></form>
+<button id="export" hidden>Download approved protocol</button></section></div>
+<section id="audit" hidden><h2>Audit history</h2><form id="filter"><label>From (UTC)<input id="start" type="datetime-local"></label>
+<label>Through (UTC)<input id="end" type="datetime-local"></label><button>Filter events</button></form>
+<button id="verify">Verify audit history</button><button id="more" hidden>Load next page</button><div id="events"></div></section>
+</div></main><script type="module" src="/app.mjs"></script></body></html>

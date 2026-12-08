@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: assurance-lab-validation
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: validation-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: CSV_AUTHOR_PASSWORD
+        generateValue: true
+      - key: CSV_REVIEWER_PASSWORD
+        generateValue: true
+      - key: CSV_ADMIN_PASSWORD
+        generateValue: true

@@ -2,6 +2,48 @@
 
 [![Assurance Lab CI](https://github.com/cbvarsha/assurance-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/cbvarsha/assurance-lab/actions/workflows/ci.yml)
 
+[![Server validation](https://github.com/cbvarsha/assurance-lab/actions/workflows/validation.yml/badge.svg)](https://github.com/cbvarsha/assurance-lab/actions/workflows/validation.yml)
+
+## Server validation workbench
+
+Validation drafts often lack a reliable link between what was reviewed and what was approved. This workbench connects requirements, risk and test scripts to a digest-bound QA decision and an auditable PDF export.
+
+### Quick start
+
+```bash
+docker compose up --build
+```
+
+Open [the server workbench](http://127.0.0.1:8000/). The local Compose sandbox listens on loopback and uses these synthetic accounts unless overridden in `.env`.
+
+| Username | Local sandbox password | Role |
+|---|---|---|
+| `author` | `demo-author-local` | Create requirements and generate drafts |
+| `reviewer` | `demo-reviewer-local` | Inspect drafts, approve and review audit history |
+| `admin` | `demo-admin-local` | Inspect drafts and review audit history |
+
+Pick a reporting, LIMS or document-management sample, generate a draft, and open it as Reviewer. Enter a review note, approve it and download the protocol.
+
+[2-minute workflow walkthrough](docs/server-workflow.mp4) · [Reviewer screenshot](docs/reviewer.webp) · [Architecture, control mapping and limitations](docs/architecture.md) · [Validation pack](docs/validation-pack.md) · [Project article](docs/article.md) · [Changelog](CHANGELOG.md)
+
+### Model behavior
+
+The optional Ollama adapter sends the URS to the server-configured endpoint and asks for a schema-constrained risk rationale and two test scenarios per requirement. The API rejects malformed, duplicate or unlinked responses and uses a labeled rule-based fallback. Model output has no approval or execution capability.
+
+To run model-assisted drafting, configure `CSV_LLM_URL` (Ollama base URL) and `CSV_LLM_MODEL` (installed model). The default local Compose workflow runs without a provider. The API tests exercise both successful structured responses and rejected outputs using a synthetic provider response.
+
+### Verification and hosting
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m playwright install chromium
+CSV_EVIDENCE_DIR=csv-evidence python -m pytest -v --junitxml=csv-evidence/results.xml
+```
+
+For hosting, `render.yaml` describes a Docker web service with a paid persistent disk. Its three account passwords are generated at deployment and available to the service owner. Deploying requires a Render account and billing authorization. Keep shared sandbox credentials out of hosted environments. The existing [GitHub Pages portfolio](https://cbvarsha.github.io/assurance-lab/) serves the original browser-only demos.
+
+---
+
 An independent portfolio by Varsha Chandrashekar Balaji at the intersection of computer systems validation, test automation and agentic AI. All data is synthetic.
 
 | Project | Problem | Reproducible result |

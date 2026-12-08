@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 ci-evidence/
 site/evidence/
+.env
+data/
+.pytest_cache/
+csv-evidence/
