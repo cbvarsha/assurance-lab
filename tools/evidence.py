@@ -154,6 +154,8 @@ def run(output):
                     except Exception as error:
                         observed = str(error).strip().splitlines()[0] or type(error).__name__
                         passed = False
+                    logs.append({"check":name, "type":"check_result", "at":datetime.now(timezone.utc).isoformat(),
+                                 "passed":passed, "observed":observed})
                     screenshot = output / f"{name}.png"
                     page.screenshot(path=screenshot, full_page=True)
                     captured = datetime.now(timezone.utc).isoformat()

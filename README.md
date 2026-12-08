@@ -41,6 +41,8 @@ In the CSV workbench, select the JSON under **Import model-assisted draft** and 
 
 Paste an array of cases with `id`, `allowedClaims`, `expectedTool`, `baseline` and `actual` fields. The actual output contains `claims` and a tool invocation or `null`. The harness compares structured claims and exact tool arguments and flags failures against the prior passing baseline. Use independently curated facts to score free-form outputs converted into this schema.
 
+[Watch the two-minute demo walkthrough](site/demo.mp4). Each project also has a timed chapter link in the project notes.
+
 ## Architecture
 
 ```mermaid

@@ -151,6 +151,10 @@ async function evidence() {
   const links = element('p', undefined, result);
   const report = element('a','Download executed report (PDF)',links);
   report.href = 'evidence/executed-report.pdf';
+  for (const [label,filename] of [['Run manifest','manifest.json'],['Browser log','browser-log.json']]) {
+    links.append(' · ');
+    element('a',label,links).href = 'evidence/' + filename;
+  }
   for (const run of manifest.runs) {
     const details = element('details', undefined, result);
     element('summary', run.stage + ' screenshot', details);
@@ -234,6 +238,7 @@ function models() {
   const actions = make('div','actions');
   const status = make('p','status');
   const result = make('div','result');
+  element('a','Download the blank validation template').href = 'templates/model-validation.md';
   let record;
   button(actions, 'Generate validation pack', () => {
     record = modelRecord(JSON.parse(input.value));
