@@ -1,0 +1,3 @@
+URS-001 | Restrict report approval to quality reviewers | Only users assigned the QA reviewer role can approve a draft report.
+URS-002 | Record approval history | A successful approval records the actor, UTC time and report ID.
+URS-003 | Filter report history by date | Dates outside the selected interval are excluded.
